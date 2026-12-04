@@ -165,8 +165,6 @@ footer{background:var(--ink);color:var(--bg);padding:32px 0;text-align:center}
 <div><p>معلمة لغة عربية في السادات، تشرح النحو والإعراب بطريقة مبسطة بالأسئلة، من الأساسيات حتى يفهم الطالب ويستمتع.</p>
 <div class="ph" style="min-height:70px;margin-top:12px">المؤهلات والسوشيال ميديا: تُضاف قريبًا</div></div>
 </div>
-<h3 style="margin-top:36px">آراء أولياء الأمور والطلاب</h3>
-<div class="ph" style="margin-top:12px">شاركونا رأيكم قريبًا</div>
 </div></section>
 </main>
 
@@ -214,7 +212,7 @@ var CM="https://script.google.com/macros/s/AKfycbxJgdkN8t7VQrZ4JVpjVjCUz_2QUxyvk
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 fetch(CM).then(function(r){return r.json()}).then(function(d){
 var a=(d&&d.comments)||[];if(!a.length)return;list.textContent="";
-a.forEach(function(c){var b=el("div","cmi"),h=el("div"),n=el("span","cmn",c.name||"زائر"),dt=el("span","cmd",c.date||"");
+a.forEach(function(c){var b=el("div","cmi"),h=el("div"),n=el("span","cmn",c.name||"زائر"),dt=el("span","cmd","");
 h.appendChild(n);h.appendChild(dt);b.appendChild(h);b.appendChild(el("p","cmt",c.comment));
 if(c.reply){var r=el("div","cmr");r.appendChild(el("b",null,"رد مس أسماء: "));r.appendChild(document.createTextNode(c.reply));b.appendChild(r)}
 list.appendChild(b)})}).catch(function(){});
