@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://hm8477966-gif.github.io/sollam-al-erab/sitemap.xml
