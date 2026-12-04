@@ -75,6 +75,16 @@ input[type=text],input[type=tel],select{width:100%;font:inherit;padding:10px 12p
 footer{background:var(--ink);color:var(--bg);padding:32px 0;text-align:center}
 .fab{position:fixed;inset-inline-start:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:25;background:#1fa855;color:#fff;border-radius:999px;padding:12px 20px;font-weight:700;text-decoration:none;box-shadow:0 4px 12px rgba(0,0,0,.3)}
 .hide{display:none}
+
+#cm .cmi{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 16px;margin-top:12px}
+#cm .cmn{font-weight:700}#cm .cmd{color:var(--mut);font-size:13px;margin-inline-start:8px}
+#cm .cmt{margin:6px 0 0;white-space:pre-wrap;word-break:break-word}
+#cm .cmr{margin-top:10px;background:var(--sky);border-radius:12px;padding:10px 12px;border-inline-start:5px solid var(--pri)}
+#cm .cmr b{color:var(--pri)}
+#cm .cmempty{color:var(--mut);margin-top:12px}
+#cm input,#cm textarea{width:100%;font:inherit;padding:10px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+#cm .hp{position:absolute;left:-9999px;height:0;overflow:hidden}
+#cm .cmmsg{margin-top:10px;font-weight:600;color:var(--grn)}
 </style>
 </head>
 <body>
@@ -160,6 +170,18 @@ footer{background:var(--ink);color:var(--bg);padding:32px 0;text-align:center}
 </div></section>
 </main>
 
+
+<section id="cm"><div class="wrap">
+<h2>آراء أولياء الأمور</h2>
+<p style="color:var(--mut)">شاركينا رأيك أو سؤالك. التعليق بيظهر بعد ما مس أسماء تراجعه.</p>
+<div id="cmlist"><p class="cmempty">لسه مفيش تعليقات. كوني أول واحدة تكتب رأيها 💛</p></div>
+<div class="card" style="margin-top:22px;max-width:620px">
+<label class="f" style="margin-top:0">اسمك (اختياري)<input type="text" id="cmname" maxlength="40" autocomplete="off"></label>
+<label class="f">تعليقك<textarea id="cmtext" rows="3" maxlength="500"></textarea></label>
+<div class="hp" aria-hidden="true"><label>website<input type="text" id="cmhp" tabindex="-1" autocomplete="off"></label></div>
+<button class="btn" id="cmbtn" type="button" style="margin-top:14px">ابعتي التعليق</button>
+<div class="cmmsg" id="cmmsg" role="status"></div>
+</div></div></section>
 <footer><div class="wrap"><p style="font-family:Lalezar,Cairo,sans-serif;font-size:24px;margin:0">سُلّم الإعراب، مع مس أسماء</p><p>واتساب الحجز: 01098195714</p></div></footer>
 <a class="fab" href="https://wa.me/201098195714" target="_blank" rel="noopener">💬 كلميني واتساب</a>
 
@@ -185,6 +207,28 @@ $("lsum").textContent=p;return p}
 $("lt").onchange=calcL;$("kids").onchange=calcL;calcL();
 $("lbtn").onclick=function(){var p=calcL(),on=$("lt").value==="on";
 var nt=$("ln2").value.trim();wa("🪜 *حجز حصة جديد* | سُلّم الإعراب\n━━━━━━━━━━━━\n📌 *النوع:* "+(on?"أونلاين":"أوفلاين في السادات")+(on?"":"\n👨‍👩‍👧 *الأطفال:* "+$("kids").selectedOptions[0].text)+"\n👤 *الطالب:* "+$("ln").value+(on?"":"\n🎂 *العمر:* "+$("age").value)+"\n📞 *رقم التواصل:* "+$("lp").value+"\n🗓️ *المواعيد:* "+$("tm").value+"\n💰 *السعر:* "+p+(nt?"\n📝 *ملاحظات:* "+nt:"")+"\n━━━━━━━━━━━━\nالسلام عليكم مس أسماء 🌷")};
+</script>
+<script>
+(function(){
+var CM="https://script.google.com/macros/s/AKfycbxJgdkN8t7VQrZ4JVpjVjCUz_2QUxyvkqkBC_WcVFXLnQXmFosHGDnAYasCTu5bFbw7/exec",list=document.getElementById("cmlist");
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+fetch(CM).then(function(r){return r.json()}).then(function(d){
+var a=(d&&d.comments)||[];if(!a.length)return;list.textContent="";
+a.forEach(function(c){var b=el("div","cmi"),h=el("div"),n=el("span","cmn",c.name||"زائر"),dt=el("span","cmd",c.date||"");
+h.appendChild(n);h.appendChild(dt);b.appendChild(h);b.appendChild(el("p","cmt",c.comment));
+if(c.reply){var r=el("div","cmr");r.appendChild(el("b",null,"رد مس أسماء: "));r.appendChild(document.createTextNode(c.reply));b.appendChild(r)}
+list.appendChild(b)})}).catch(function(){});
+var btn=document.getElementById("cmbtn"),msg=document.getElementById("cmmsg");
+btn.onclick=function(){var t=document.getElementById("cmtext").value.trim();
+if(t.length<3){msg.style.color="#c0392b";msg.textContent="اكتبي تعليقك الأول.";return}
+if(t.length>500){msg.style.color="#c0392b";msg.textContent="التعليق طويل، لحد 500 حرف.";return}
+btn.disabled=true;
+var p=new URLSearchParams();p.set("name",document.getElementById("cmname").value.trim());p.set("comment",t);p.set("website",document.getElementById("cmhp").value);
+fetch(CM,{method:"POST",mode:"no-cors",body:p}).then(function(){
+msg.style.color="";msg.textContent="شكرًا ليكي 💛 تعليقك وصل وهيظهر بعد مراجعة مس أسماء.";
+document.getElementById("cmtext").value="";btn.disabled=false}).catch(function(){
+msg.style.color="#c0392b";msg.textContent="حصلت مشكلة، جربي تاني بعد شوية.";btn.disabled=false})}
+})();
 </script>
 </body>
 </html>
